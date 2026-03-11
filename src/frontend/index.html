@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIEVE — Bot Detection Engine</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Animated Background ─────────────────────────── -->
+  <div class="bg-grid"></div>
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+
+  <!-- ── Header ──────────────────────────────────────── -->
+  <header>
+    <div class="logo">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="14" stroke="url(#grad)" stroke-width="2.5" />
+        <circle cx="16" cy="16" r="6" fill="url(#grad)" opacity="0.8" />
+        <circle cx="16" cy="8" r="2" fill="#60a5fa" />
+        <circle cx="22" cy="20" r="2" fill="#a78bfa" />
+        <circle cx="10" cy="20" r="2" fill="#34d399" />
+        <defs><linearGradient id="grad" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#60a5fa"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
+      </svg>
+      <span>SIEVE</span>
+    </div>
+    <p class="tagline">AI-Powered Bot Detection Engine</p>
+  </header>
+
+  <!-- ── Main Content ────────────────────────────────── -->
+  <main>
+
+    <!-- Test Examples Bar -->
+    <section class="examples-bar">
+      <h3>⚡ Quick Test Examples</h3>
+      <div class="example-cards">
+        <button class="example-card bot" onclick="loadExample('spammer')">
+          <span class="example-icon">🤖</span>
+          <span class="example-label">Spammer Bot</span>
+          <span class="example-desc">High volume, repetitive</span>
+        </button>
+        <button class="example-card bot" onclick="loadExample('amplifier')">
+          <span class="example-icon">📢</span>
+          <span class="example-label">Amplifier Bot</span>
+          <span class="example-desc">Mostly retweets</span>
+        </button>
+        <button class="example-card human" onclick="loadExample('casual')">
+          <span class="example-icon">👤</span>
+          <span class="example-label">Casual Human</span>
+          <span class="example-desc">Normal user behavior</span>
+        </button>
+        <button class="example-card human" onclick="loadExample('power')">
+          <span class="example-icon">⭐</span>
+          <span class="example-label">Power User</span>
+          <span class="example-desc">Verified, high followers</span>
+        </button>
+        <button class="example-card bot" onclick="loadExample('llm')">
+          <span class="example-icon">🧠</span>
+          <span class="example-label">LLM Bot</span>
+          <span class="example-desc">AI-generated content</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Two-column layout -->
+    <div class="grid">
+
+      <!-- Left: Input Form -->
+      <section class="card input-card">
+        <h2>📋 Profile Features</h2>
+
+        <!-- Feature Groups -->
+        <div class="feature-group">
+          <h4>👤 Account Metadata</h4>
+          <div class="field-grid">
+            <div class="field">
+              <label for="account_age_days">Account Age (days)</label>
+              <input type="number" id="account_age_days" value="365" step="1" min="0" />
+            </div>
+            <div class="field">
+              <label for="followers_count">Followers</label>
+              <input type="number" id="followers_count" value="500" min="0" />
+            </div>
+            <div class="field">
+              <label for="following_count">Following</label>
+              <input type="number" id="following_count" value="300" min="0" />
+            </div>
+            <div class="field">
+              <label for="listed_count">Listed Count</label>
+              <input type="number" id="listed_count" value="5" min="0" />
+            </div>
+            <div class="field">
+              <label for="statuses_count">Total Posts</label>
+              <input type="number" id="statuses_count" value="1200" min="0" />
+            </div>
+            <div class="field">
+              <label for="favourites_count">Favourites</label>
+              <input type="number" id="favourites_count" value="800" min="0" />
+            </div>
+            <div class="field">
+              <label for="bio_length">Bio Length (chars)</label>
+              <input type="number" id="bio_length" value="80" min="0" />
+            </div>
+            <div class="field">
+              <label for="name_digit_ratio">Name Digit Ratio</label>
+              <input type="number" id="name_digit_ratio" value="0.1" step="0.01" min="0" max="1" />
+            </div>
+          </div>
+          <div class="toggle-row">
+            <label class="toggle">
+              <input type="checkbox" id="has_profile_image" checked />
+              <span class="slider"></span>
+              Profile Image
+            </label>
+            <label class="toggle">
+              <input type="checkbox" id="has_banner_image" checked />
+              <span class="slider"></span>
+              Banner Image
+            </label>
+            <label class="toggle">
+              <input type="checkbox" id="is_verified" />
+              <span class="slider"></span>
+              Verified ✓
+            </label>
+          </div>
+        </div>
+
+        <div class="feature-group">
+          <h4>📊 Activity Ratios</h4>
+          <div class="field-grid">
+            <div class="field">
+              <label for="posts_per_day">Posts / Day</label>
+              <input type="number" id="posts_per_day" value="3.5" step="0.1" min="0" />
+            </div>
+            <div class="field">
+              <label for="retweet_ratio">Retweet Ratio</label>
+              <input type="number" id="retweet_ratio" value="0.2" step="0.01" min="0" max="1" />
+            </div>
+            <div class="field">
+              <label for="url_ratio">URL Ratio</label>
+              <input type="number" id="url_ratio" value="0.15" step="0.01" min="0" max="1" />
+            </div>
+            <div class="field">
+              <label for="hashtag_ratio">Hashtag Ratio</label>
+              <input type="number" id="hashtag_ratio" value="0.3" step="0.01" min="0" max="1" />
+            </div>
+            <div class="field">
+              <label for="mention_ratio">Mention Ratio</label>
+              <input type="number" id="mention_ratio" value="0.25" step="0.01" min="0" max="1" />
+            </div>
+            <div class="field">
+              <label for="reply_ratio">Reply Ratio</label>
+              <input type="number" id="reply_ratio" value="0.15" step="0.01" min="0" max="1" />
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-group">
+          <h4>⏱️ Timing Behavior</h4>
+          <div class="field-grid">
+            <div class="field">
+              <label for="inter_arrival_mean">Inter-arrival Mean (s)</label>
+              <input type="number" id="inter_arrival_mean" value="3600" step="100" min="0" />
+            </div>
+            <div class="field">
+              <label for="inter_arrival_std">Inter-arrival Std (s)</label>
+              <input type="number" id="inter_arrival_std" value="2000" step="100" min="0" />
+            </div>
+            <div class="field">
+              <label for="inter_arrival_cv">Coefficient of Variation</label>
+              <input type="number" id="inter_arrival_cv" value="0.55" step="0.01" min="0" />
+            </div>
+            <div class="field">
+              <label for="post_hour_entropy">Hour Entropy</label>
+              <input type="number" id="post_hour_entropy" value="2.5" step="0.1" min="0" />
+            </div>
+            <div class="field">
+              <label for="night_post_ratio">Night Post Ratio</label>
+              <input type="number" id="night_post_ratio" value="0.05" step="0.01" min="0" max="1" />
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-group">
+          <h4>📝 Content Analysis</h4>
+          <div class="field-grid">
+            <div class="field">
+              <label for="avg_text_len">Avg Text Length</label>
+              <input type="number" id="avg_text_len" value="120" step="1" min="0" />
+            </div>
+            <div class="field">
+              <label for="unique_word_ratio">Unique Word Ratio</label>
+              <input type="number" id="unique_word_ratio" value="0.7" step="0.01" min="0" max="1" />
+            </div>
+            <div class="field">
+              <label for="avg_hashtags_per_post">Hashtags / Post</label>
+              <input type="number" id="avg_hashtags_per_post" value="1.2" step="0.1" min="0" />
+            </div>
+            <div class="field">
+              <label for="avg_urls_per_post">URLs / Post</label>
+              <input type="number" id="avg_urls_per_post" value="0.3" step="0.1" min="0" />
+            </div>
+            <div class="field">
+              <label for="duplicate_text_ratio">Duplicate Text Ratio</label>
+              <input type="number" id="duplicate_text_ratio" value="0.05" step="0.01" min="0" max="1" />
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-analyze" id="analyzeBtn" onclick="analyze()">
+          <span class="btn-icon">🔍</span>
+          <span>Analyze Profile</span>
+        </button>
+      </section>
+
+      <!-- Right: Result Panel -->
+      <section class="card result-card" id="resultCard">
+        <div class="result-placeholder" id="resultPlaceholder">
+          <div class="placeholder-icon">🛡️</div>
+          <h3>Awaiting Analysis</h3>
+          <p>Fill in profile features or select a test example, then click <strong>Analyze Profile</strong></p>
+        </div>
+
+        <div class="result-content hidden" id="resultContent">
+          <!-- Verdict Header -->
+          <div class="verdict-header" id="verdictHeader">
+            <div class="verdict-icon" id="verdictIcon">🤖</div>
+            <div class="verdict-text">
+              <h2 id="verdictLabel">BOT</h2>
+              <p id="verdictSub">High confidence</p>
+            </div>
+          </div>
+
+          <!-- Probability Gauge -->
+          <div class="gauge-container">
+            <div class="gauge-label">Bot Probability</div>
+            <div class="gauge-bar">
+              <div class="gauge-fill" id="gaugeFill"></div>
+            </div>
+            <div class="gauge-value" id="gaugeValue">0%</div>
+          </div>
+
+          <!-- Risk Badge -->
+          <div class="risk-badge" id="riskBadge">
+            <span class="risk-dot"></span>
+            <span id="riskText">HIGH RISK</span>
+          </div>
+
+          <!-- Feature Breakdown -->
+          <div class="breakdown" id="breakdown">
+            <h4>📊 Feature Summary</h4>
+            <div class="breakdown-grid" id="breakdownGrid"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>SIEVE Bot Detection Engine — Final Year Project Prototype</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
