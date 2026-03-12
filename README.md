@@ -23,7 +23,7 @@ A multi-layered ML pipeline that detects automated (bot) accounts on social plat
 │      │                                                              │
 │      ▼                                                              │
 │  ┌──────────────────────┐                                           │
-│  │   Feature Extractor  │  ← RawProfile → 27-dim FeatureVector     │
+│  │   Feature Extractor  │  ← RawProfile → 27-dim FeatureVector      │
 │  │  (extractor.py)      │                                           │
 │  └──────────┬───────────┘                                           │
 │             │                                                       │
