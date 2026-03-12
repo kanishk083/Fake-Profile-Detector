@@ -29,7 +29,7 @@ A multi-layered ML pipeline that detects automated (bot) accounts on social plat
 │             │                                                       │
 │             ▼                                                       │
 │  ┌──────────────────────┐                                           │
-│  │   RobustScaler       │  ← Handles outliers better than MinMax   │
+│  │   RobustScaler       │  ← Handles outliers better than MinMax    │
 │  └──────────┬───────────┘                                           │
 │             │                                                       │
 │             ▼                                                       │
