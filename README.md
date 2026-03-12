@@ -35,7 +35,7 @@ A multi-layered ML pipeline that detects automated (bot) accounts on social plat
 │             ▼                                                       │
 │  ┌──────────────────────┐                                           │
 │  │      SMOTE           │  ← Synthetic minority oversampling        │
-│  │  (train time only)   │     for class imbalance                  │
+│  │  (train time only)   │     for class imbalance                   │
 │  └──────────┬───────────┘                                           │
 │             │                                                       │
 │             ▼                                                       │
