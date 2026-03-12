@@ -40,7 +40,7 @@ A multi-layered ML pipeline that detects automated (bot) accounts on social plat
 │             │                                                       │
 │             ▼                                                       │
 │  ┌──────────────────────┐     ┌───────────────────────┐             │
-│  │   XGBoost Classifier │────▶│  SHAP Explainer        │            │
+│  │   XGBoost Classifier │────▶│  SHAP Explainer        │           │
 │  │   (400 estimators)   │     │  (TreeExplainer)       │            │
 │  └──────────┬───────────┘     └───────────────────────┘             │
 │             │                                                       │
